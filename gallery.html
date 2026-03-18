@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — Amy Luminis</title>
+
+  <meta name="description" content="Gallery — Amy Luminis visual art. Abstract photography and mixed media exploring light, liminal spaces, and return.">
+  <meta name="keywords" content="Amy Luminis, gallery, abstract photography, mixed media, visual art, fine art prints">
+  <meta name="author" content="Amy Luminis">
+  <meta property="og:title" content="Gallery — Amy Luminis">
+  <meta property="og:url" content="https://amyluminis.com/gallery.html">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@300;400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Raleway:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --crimson: #7B1C2E; --crimson-deep: #4E0F1C; --mauve: #A3687A;
+    --mauve-light: #C49BAA; --midnight: #0D0F1E; --midnight-mid: #1A1C32;
+    --pearl: #F2EDE8; --pearl-dim: #D9CFC8; --accent: #C7637A;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--midnight); color: var(--pearl); font-family: "Cormorant Garamond", serif; font-weight: 300; overflow-x: hidden; cursor: none; }
+  body *, body *:hover, body a, body a:hover { cursor: none !important; }
+
+  .cursor { position: fixed; width: 10px; height: 10px; background: #F2EDE8; border-radius: 50%; pointer-events: none; z-index: 2147483647; transform: translate(-50%,-50%); box-shadow: 0 0 10px rgba(199,99,122,1), 0 0 20px rgba(199,99,122,0.7), 0 0 40px rgba(199,99,122,0.4); will-change: left, top; transition: width 0.2s, height 0.2s; }
+  .cursor-ring { position: fixed; width: 38px; height: 38px; border: 1px solid rgba(199,99,122,0.7); border-radius: 50%; pointer-events: none; z-index: 2147483646; transform: translate(-50%,-50%); opacity: 1; will-change: left, top; transition: width 0.2s, height 0.2s; }
+
+  nav { position: fixed; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: 1.6rem 3.5rem; z-index: 100; background: linear-gradient(to bottom, rgba(13,15,30,0.95) 0%, transparent 100%); }
+  .nav-logo { font-family: "Cinzel", serif; font-weight: 300; font-size: 1rem; letter-spacing: 0.25em; color: var(--pearl); text-decoration: none; }
+  .nav-links { display: flex; gap: 2.8rem; list-style: none; }
+  .nav-links a { font-family: "Raleway", sans-serif; font-weight: 300; font-size: 0.9rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--pearl-dim); text-decoration: none; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--pearl); }
+
+  .gallery-header { padding: 10rem 3.5rem 4rem; text-align: center; }
+  .section-label { font-family: "Raleway", sans-serif; font-weight: 300; font-size: 0.72rem; letter-spacing: 0.45em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+  .gallery-heading { font-family: "Cinzel", serif; font-weight: 300; font-size: clamp(2.5rem, 5vw, 4.5rem); color: var(--pearl); margin-bottom: 1rem; }
+  .gallery-sub { font-size: 1rem; font-style: italic; color: var(--pearl-dim); }
+
+  .gallery-grid { 
+    padding: 2rem 3.5rem 8rem;
+    columns: 3;
+    column-gap: 1.2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .gallery-item { break-inside: avoid; margin-bottom: 1.2rem; position: relative; overflow: hidden; }
+  .gallery-inner { position: relative; overflow: hidden; background: var(--midnight-mid); }
+  .gallery-inner img { display: block; width: 100%; height: auto; transition: transform 0.8s cubic-bezier(0.16,1,0.3,1); }
+  .gallery-item:hover .gallery-inner img { transform: scale(1.04); }
+  .gallery-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,18,0.92) 0%, transparent 50%); opacity: 0; transition: opacity 0.4s; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.5rem; }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .work-tag { font-family: "Raleway", sans-serif; font-weight: 200; font-size: 0.58rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.3rem; }
+  .work-title { font-family: "Cormorant Garamond", serif; font-weight: 300; font-size: 1.2rem; color: var(--pearl); font-style: italic; }
+
+  footer {
+    border-top: 1px solid rgba(199,99,122,0.15);
+    padding: 5rem 3.5rem 3.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 1px;
+    background: linear-gradient(to right, transparent, rgba(199,99,122,0.6), transparent);
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-weight: 300;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    letter-spacing: 0.3em;
+    color: var(--pearl);
+    opacity: 0.85;
+  }
+  .footer-sparkle {
+    color: var(--accent);
+    display: inline-block;
+    animation: sparkleSpin 4s ease-in-out infinite;
+    font-size: 0.6em;
+    vertical-align: middle;
+    margin: 0 0.3em;
+    text-shadow: 0 0 8px rgba(199,99,122,0.9), 0 0 20px rgba(199,99,122,0.5), 0 0 45px rgba(199,99,122,0.3);
+  }
+  .footer-tagline {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--mauve);
+  }
+  .footer-nav {
+    display: flex;
+    gap: 3rem;
+    list-style: none;
+  }
+  .footer-nav a {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--pearl-dim);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .footer-nav a:hover { color: var(--accent); }
+  .footer-copy {
+    font-family: 'Raleway', sans-serif;
+    font-weight: 200;
+    font-size: 0.63rem;
+    letter-spacing: 0.2em;
+    color: rgba(163,104,122,0.6);
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+    width: 100%;
+    text-align: center;
+  }
+
+  /* ─── SCROLL ANIMATIONS ─── */
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .stagger > * {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (max-width: 900px) {
+    .gallery-grid { columns: 2; padding: 2rem; }
+    nav { padding: 1.4rem 2rem; }
+  }
+  @media (max-width: 500px) {
+    .gallery-grid { columns: 1; }
+  }
+  @keyframes sparkleSpin {
+    0%, 100% { opacity: 0.7; transform: rotate(0deg) scale(1); text-shadow: 0 0 8px rgba(199,99,122,0.9), 0 0 22px rgba(199,99,122,0.6); }
+    50% { opacity: 1; transform: rotate(45deg) scale(1.2); text-shadow: 0 0 14px rgba(242,237,232,1), 0 0 35px rgba(199,99,122,1), 0 0 70px rgba(199,99,122,0.6); }
+  }
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Amy Luminis</a>
+  <ul class="nav-links">
+    <li><a href="index.html#work">Gallery</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="gallery-header">
+  <h1 class="gallery-heading">Gallery</h1>
+  <p class="gallery-sub">All images © 2026 Amy Luminis. All rights reserved.</p>
+</div>
+
+<div class="gallery-grid">
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/bejeweled.jpg" alt="Bejeweled" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Bejeweled</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/cerulean.jpg" alt="Cerulean" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Cerulean</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/grandma-take-me-home.jpg" alt="Grandma Take Me Home" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Grandma Take Me Home</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/sanctuary.jpg" alt="Sanctuary" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Sanctuary</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/virga.jpg" alt="Virga" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Virga</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/dream-queen.jpg" alt="Dream Queen" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Mixed Media</p>
+            <p class="work-title">Dream Queen</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/starburst.jpg" alt="Starburst" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Starburst</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/sea-breeze.jpg" alt="Sea Breeze" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Sea Breeze</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/everything-breathes.jpg" alt="Everything Breathes" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Everything Breathes</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/attached.jpg" alt="Attached" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Attached</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/afterglow.jpg" alt="Afterglow" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Afterglow</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/many-moons-ago.jpg" alt="Many Moons Ago" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Many Moons Ago</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/walking-each-other-home.jpg" alt="Walking Each Other Home" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Mixed Media</p>
+            <p class="work-title">Walking Each Other Home</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/follow-your-heart.jpg" alt="Follow Your Heart" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Follow Your Heart</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/o.jpg" alt="O" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">O</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item">
+        <div class="gallery-inner">
+          <img src="images/electric-grapes.jpg" alt="Electric Grapes" style="width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;" draggable="false">
+          <div class="gallery-overlay">
+            <p class="work-tag">Photography</p>
+            <p class="work-title">Electric Grapes</p>
+          </div>
+        </div>
+      </div>
+</div>
+
+<footer>
+  <div class="footer-logo">AMY<span class="footer-sparkle">✦</span>LUMINIS</div>
+  <p class="footer-tagline">Visual Artist &nbsp;·&nbsp; Returning to Light</p>
+  <ul class="footer-nav">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">&copy; 2026 Amy Luminis. All rights reserved.</p>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx=-100,my=-100,rx=-100,ry=-100;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+  function animRing(){rx+=(mx-rx)*0.25;ry+=(my-ry)*0.25;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animRing);}
+  animRing();
+
+  // ── Watermark ─────────────────────────────────────────────────────
+  function drawLogoMark(ctx, cx, cy, scale, alpha) {
+    ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = alpha;
+    const rayW = 100*scale;
+    const g = ctx.createLinearGradient(-rayW/2,0,rayW/2,0);
+    g.addColorStop(0,'rgba(199,99,122,0)'); g.addColorStop(0.3,'rgba(199,99,122,0.7)');
+    g.addColorStop(0.5,'rgba(242,237,232,0.9)'); g.addColorStop(0.7,'rgba(199,99,122,0.7)');
+    g.addColorStop(1,'rgba(199,99,122,0)');
+    ctx.strokeStyle=g; ctx.lineWidth=0.7*scale;
+    ctx.beginPath(); ctx.moveTo(-rayW/2,0); ctx.lineTo(rayW/2,0); ctx.stroke();
+    const sp=4*scale;
+    ctx.fillStyle='rgba(242,237,232,0.9)';
+    ctx.beginPath();
+    ctx.moveTo(0,-sp*2.2); ctx.quadraticCurveTo(sp*0.3,-sp*0.3,sp*2.2,0);
+    ctx.quadraticCurveTo(sp*0.3,sp*0.3,0,sp*2.2); ctx.quadraticCurveTo(-sp*0.3,sp*0.3,-sp*2.2,0);
+    ctx.quadraticCurveTo(-sp*0.3,-sp*0.3,0,-sp*2.2); ctx.closePath(); ctx.fill();
+    ctx.font='300 '+(10*scale)+'px "Cinzel",serif';
+    ctx.fillStyle='rgba(242,237,232,0.9)'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText('AMY LUMINIS',0,-16*scale);
+    ctx.strokeStyle='rgba(199,99,122,0.5)'; ctx.lineWidth=0.4*scale;
+    ctx.beginPath(); ctx.moveTo(-32*scale,-7*scale); ctx.lineTo(32*scale,-7*scale); ctx.stroke();
+    ctx.font='200 '+(6*scale)+'px "Raleway",sans-serif';
+    ctx.fillStyle='rgba(196,155,170,0.8)';
+    ctx.fillText('VISUAL ARTIST',0,2*scale);
+    ctx.restore();
+  }
+
+  function addWatermarks() {
+    document.querySelectorAll('.gallery-inner').forEach(item => {
+      const canvas = document.createElement('canvas');
+      canvas.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10;';
+      item.style.position='relative';
+      item.appendChild(canvas);
+      let cur=0, tgt=0, rafId=null;
+      function render() {
+        const w=item.offsetWidth, h=item.offsetHeight;
+        if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+        const ctx=canvas.getContext('2d');
+        ctx.clearRect(0,0,w,h);
+        const sc=Math.max(0.65,Math.min(1.1,w/400));
+        const tw=150*sc, th=85*sc;
+        const cols=Math.ceil(w/tw)+2, rows=Math.ceil(h/th)+2;
+        ctx.save(); ctx.translate(w/2,h/2); ctx.rotate(-20*Math.PI/180);
+        for(let c=-cols;c<=cols;c++) for(let r=-rows;r<=rows;r++)
+          drawLogoMark(ctx,c*tw,r*th,sc*0.65,0.06+0.22*cur);
+        ctx.restore();
+        const cs=Math.max(0.8,Math.min(1.3,w/400));
+        drawLogoMark(ctx,w-70*cs,h-26*cs,cs*0.9,0.2+0.5*cur);
+        cur+=(tgt-cur)*0.08;
+        rafId=Math.abs(tgt-cur)>0.002?requestAnimationFrame(render):null;
+      }
+      function go(){if(!rafId)rafId=requestAnimationFrame(render);}
+      item.addEventListener('mouseenter',function(){tgt=1;go();});
+      item.addEventListener('mouseleave',function(){tgt=0;go();});
+      window.addEventListener('resize',function(){canvas.width=0;go();});
+      requestAnimationFrame(render);
+    });
+  }
+  window.addEventListener('load', addWatermarks);
+
+  // Also disable right-click on gallery
+  document.addEventListener('contextmenu', e => e.preventDefault());
+  document.addEventListener('dragstart', e => { if(e.target.tagName==='IMG') e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if((e.ctrlKey||e.metaKey)&&['s','u','p'].includes(e.key.toLowerCase())||e.key==='F12') e.preventDefault();
+  });
+
+</script>
+</body>
+</html>
